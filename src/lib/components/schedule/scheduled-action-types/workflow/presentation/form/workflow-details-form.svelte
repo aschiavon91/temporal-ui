@@ -89,7 +89,7 @@
   required
 />
 <WorkflowInputPayload
-  bind:input={() => $form.input ?? '', (value) => ($form.input = value)}
+  bind:inputs={$form.inputs}
   bind:editInput={$form.editInput}
   bind:encoding={$form.encoding}
   bind:messageType={

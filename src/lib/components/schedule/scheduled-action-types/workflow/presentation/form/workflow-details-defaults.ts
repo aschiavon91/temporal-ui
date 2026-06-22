@@ -38,7 +38,7 @@ export function getWorkflowDetailsDefaults(
     workflowType: startWorkflow?.workflowType?.name ?? '',
     workflowId: startWorkflow?.workflowId ?? '',
     taskQueue: startWorkflow?.taskQueue?.name ?? '',
-    input: '',
+    inputs: [''],
     editInput: schedule === null,
     encoding: 'json/plain',
     messageType: '',

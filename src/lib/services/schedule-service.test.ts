@@ -75,7 +75,7 @@ describe.each([
         workflowType: 'run-regularly',
         workflowId: 'wf-1',
         taskQueue: 'default-tq',
-        input: '',
+        inputs: [''],
         encoding: 'json/plain',
         messageType: '',
         editInput: false,
@@ -667,9 +667,10 @@ describe('schedule mutation thrown errors', () => {
     ])(
       'reports $name without sending a mutation',
       async ({ error, message }) => {
-        vi.spyOn(payloadEncoding, 'encodePayloads').mockRejectedValueOnce(
-          error,
-        );
+        vi.spyOn(
+          payloadEncoding,
+          'encodeMultiplePayloads',
+        ).mockRejectedValueOnce(error);
         const inputForm: ScheduleFormData = {
           ...formData,
           action: {
@@ -677,7 +678,7 @@ describe('schedule mutation thrown errors', () => {
             details: {
               ...formData.action.details,
               editInput: true,
-              input: '{}',
+              inputs: ['{}'],
             },
           },
         };

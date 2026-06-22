@@ -303,7 +303,7 @@ describe('getRequestBody', () => {
       }
 
       const body = await getRequestBody(
-        buildForm({}, { editInput: true, input: '"updated input"' }),
+        buildForm({}, { editInput: true, inputs: ['"updated input"'] }),
         schedule,
       );
 

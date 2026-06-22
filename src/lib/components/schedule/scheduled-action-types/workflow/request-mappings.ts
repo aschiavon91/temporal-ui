@@ -4,7 +4,7 @@ import type {
   ScheduleActionRequest,
   StartWorkflowRequest,
 } from '$lib/types/schedule';
-import { encodePayloads } from '$lib/utilities/encode-payload';
+import { encodeMultiplePayloads } from '$lib/utilities/encode-payload';
 import { getErrorMessage } from '$lib/utilities/error-message';
 
 import type { FormWorkflowDetails } from './schema';
@@ -53,9 +53,9 @@ export async function getWorkflowActionRequest(
   const startWorkflow = existingWorkflow ?? {};
 
   const payloads =
-    details.editInput && details.input
-      ? await encodePayloads({
-          input: details.input,
+    details.editInput && details.inputs.some(Boolean)
+      ? await encodeMultiplePayloads({
+          inputs: details.inputs,
           encoding: details.encoding,
           messageType: details.messageType,
         }).catch((cause: unknown) => {
